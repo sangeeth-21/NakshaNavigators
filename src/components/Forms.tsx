@@ -3,7 +3,7 @@ import type { ReactNode, SubmitEvent } from 'react'
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { CONTACT, SHIPMENT_TYPES } from '../content'
 import { submitForm } from '../submit'
-import { DotField, PhotoBackdrop, Reveal, SectionHeading } from './ui'
+import { Reveal } from './ui'
 
 function useForm(path: string, subject: string, sentMessage: string, dark = false) {
   const [busy, setBusy] = useState(false)
@@ -62,19 +62,21 @@ export function Quote() {
     true,
   )
   return (
-    <section id="quote" className="relative overflow-hidden bg-navy py-24 md:py-32">
-      <PhotoBackdrop src="/images/air.jpg" />
-      <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-5 md:px-8 lg:grid-cols-12">
+    <section id="quote" className="section relative overflow-hidden bg-navy text-white">
+      <img src="/images/quote.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+      <div className="absolute inset-0 bg-navy/70 lg:bg-transparent lg:bg-linear-to-r lg:from-navy/90 lg:via-navy/60 lg:to-navy/25" />
+      <div className="container-page relative grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <SectionHeading
-            dark
-            eyebrow="Request a Quote"
-            title="Get your freight quote."
-            intro="Tell us what you're shipping and where it needs to go. Our logistics experts will respond with a customized solution tailored to your business."
-          />
+          <h2 className="font-heading text-[2.25rem] leading-[1.1] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem]">
+            Get your freight quote.
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/90">
+            Tell us what you're shipping and where it needs to go. Our logistics experts will respond with a customized solution
+            tailored to your business.
+          </p>
         </div>
         <Reveal className="lg:col-span-7">
-          <form onSubmit={onSubmit} className="glass-navy rounded-3xl p-5 text-white sm:p-8">
+          <form onSubmit={onSubmit} className="glass-navy rounded-md p-5 sm:p-8 lg:p-10">
             <div className="grid gap-5 sm:grid-cols-2">
               <Field id="q-name" label="Name *">
                 <input id="q-name" name="name" required autoComplete="name" placeholder="Jane Doe" className="field-dark" />
@@ -147,10 +149,7 @@ export function Quote() {
                 />
               </Field>
             </div>
-            <button
-              disabled={busy}
-              className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-teal font-semibold text-navy transition-colors hover:bg-teal-light disabled:opacity-60"
-            >
+            <button disabled={busy} className="btn mt-7 w-full bg-teal text-navy hover:bg-teal-light">
               {busy ? 'Sending…' : 'Get Your Freight Quote'} <ArrowRight className="size-5" />
             </button>
             {message}
@@ -170,43 +169,42 @@ const DETAILS = [
 export function Contact() {
   const { busy, onSubmit, message } = useForm('/contacts', 'Website enquiry', "Message sent! We'll get back to you soon.")
   return (
-    <section id="contact" className="ambient-light relative overflow-hidden py-24 md:py-32">
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-12">
+    <section id="contact" className="section">
+      <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <SectionHeading eyebrow="Get In Touch" title="Let's talk logistics." />
-          <ul className="mt-10 space-y-5">
+          <h2 className="font-heading text-[2.25rem] leading-[1.1] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem]">
+            Let's talk logistics.
+          </h2>
+          <dl className="mt-10 max-w-sm">
             {DETAILS.map(({ icon: Icon, label, value, href }) => (
-              <li key={label} className="flex items-start gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-navy text-teal-light">
-                  <Icon className="size-5" />
-                </span>
-                <div>
-                  <p className="text-sm text-slate">{label}</p>
-                  <p className="font-medium text-navy">
+              <div key={label} className="flex gap-4 border-t border-rule py-5">
+                <Icon className="mt-0.5 size-6 shrink-0 text-teal-ink" strokeWidth={1.4} />
+                <div className="min-w-0">
+                  <dt className="text-sm text-slate">{label}</dt>
+                  <dd className="mt-0.5 font-medium">
                     {href ? (
-                      <a href={href} className="hover:text-teal-ink">
+                      <a href={href} className="underline-offset-4 hover:underline">
                         {value}
                       </a>
                     ) : (
                       value
                     )}
-                  </p>
+                  </dd>
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </dl>
           <a
             href={`https://wa.me/${CONTACT.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-6 py-3 font-semibold text-navy transition-colors hover:bg-[#4be083]"
+            className="btn mt-4 border border-navy hover:bg-navy hover:text-white"
           >
             <MessageCircle className="size-5" /> Chat on WhatsApp
           </a>
         </div>
-        <Reveal className="relative lg:col-span-7">
-          <DotField className="top-1/2 left-0 w-[125%] max-w-none -translate-y-1/2" />
-          <form onSubmit={onSubmit} className="glass-light relative rounded-3xl p-5 text-navy sm:p-8">
+        <Reveal className="lg:col-span-7">
+          <form onSubmit={onSubmit}>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field id="c-name" label="Name *">
                 <input id="c-name" name="name" required autoComplete="name" placeholder="Your name" className="field" />
@@ -229,10 +227,7 @@ export function Contact() {
                 <textarea id="c-message" name="message" required rows={5} placeholder="How can we help?" className="field" />
               </Field>
             </div>
-            <button
-              disabled={busy}
-              className="mt-6 rounded-full bg-navy px-8 py-3.5 font-semibold text-white transition-colors hover:bg-navy-700 disabled:opacity-60"
-            >
+            <button disabled={busy} className="btn mt-7 w-full bg-navy text-white hover:bg-navy-700 sm:w-auto">
               {busy ? 'Sending…' : 'Send Message'}
             </button>
             {message}

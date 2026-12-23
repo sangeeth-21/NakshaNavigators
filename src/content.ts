@@ -27,20 +27,20 @@ export const PILLARS = [
 ]
 
 export const SERVICES = [
-  { icon: Plane, title: 'Air Freight', desc: 'Fast and reliable air cargo solutions for time-sensitive shipments.', img: '/images/air.jpg' },
-  { icon: Ship, title: 'Sea Freight', desc: 'Cost-efficient ocean freight for large-volume international shipments.', img: '/images/sea.jpg' },
-  { icon: Truck, title: 'Road Transport', desc: 'Flexible inland transportation for regional and cross-border movement.', img: '/images/road.jpg' },
+  { icon: Plane, title: 'Air Freight', desc: 'Fast and reliable air cargo solutions for time-sensitive shipments.', img: '/images/air.webp' },
+  { icon: Ship, title: 'Sea Freight', desc: 'Cost-efficient ocean freight for large-volume international shipments.', img: '/images/sea.webp' },
+  { icon: Truck, title: 'Road Transport', desc: 'Flexible inland transportation for regional and cross-border movement.', img: '/images/road-card.jpg' },
   { icon: FileCheck2, title: 'Customs Clearance', desc: 'Professional customs assistance to ensure smooth trade compliance.' },
-  { icon: Warehouse, title: 'Warehousing', desc: 'Secure storage solutions with full inventory management support.', img: '/images/warehouse.jpg' },
+  { icon: Warehouse, title: 'Warehousing', desc: 'Secure storage solutions with full inventory management support.', img: '/images/warehouse-card.jpg' },
   { icon: PackageCheck, title: 'Last-Mile Delivery', desc: 'Reliable final delivery ensuring goods reach customers efficiently.' },
   { icon: Weight, title: 'Project Cargo', desc: 'Specialized handling and transport for oversized, complex shipments.' },
   { icon: ShieldCheck, title: 'Freight Insurance', desc: 'Cargo protection providing security and peace of mind in transit.' },
 ]
 
 export const INDUSTRIES = [
-  { title: 'Manufacturers', desc: 'Helping manufacturers optimize supply chains and move raw materials and finished products across global markets with precision.', img: '/images/warehouse.jpg' },
-  { title: 'Retailers', desc: 'Supporting retail businesses with reliable inventory movement and distribution that keeps shelves stocked and customers happy.', img: '/images/road.jpg' },
-  { title: 'Wholesalers', desc: 'Providing scalable logistics for bulk shipments and international sourcing, engineered for volume and dependability.', img: '/images/sea.jpg' },
+  { title: 'Manufacturers', desc: 'Helping manufacturers optimize supply chains and move raw materials and finished products across global markets with precision.' },
+  { title: 'Retailers', desc: 'Supporting retail businesses with reliable inventory movement and distribution that keeps shelves stocked and customers happy.' },
+  { title: 'Wholesalers', desc: 'Providing scalable logistics for bulk shipments and international sourcing, engineered for volume and dependability.' },
 ]
 
 export const REASONS = [

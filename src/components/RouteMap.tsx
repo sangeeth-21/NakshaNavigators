@@ -57,7 +57,7 @@ export function RouteMap() {
         role="img"
         aria-label="World map of air and sea freight routes between ten major hubs"
       >
-        <path d={WORLD_DOTS} stroke="#48cae4" strokeOpacity="0.32" strokeWidth="3.4" strokeLinecap="round" />
+        <path d={WORLD_DOTS} stroke="#48cae4" strokeOpacity="0.38" strokeWidth="3.4" strokeLinecap="round" />
         {ROUTES.map(([from, to], i) => {
           const d = arc(from, to)
           return (

@@ -29,64 +29,74 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const active = useActiveSection()
 
+  // While the menu covers the page: stop the page scrolling, and close on Escape or when the desktop nav takes over.
   useEffect(() => {
     if (!open) return
-    const onKeyDown = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
+    const close = () => setOpen(false)
+    const onKeyDown = (event: KeyboardEvent) => event.key === 'Escape' && close()
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    desktop.addEventListener('change', close)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+      desktop.removeEventListener('change', close)
+    }
   }, [open])
 
   return (
-    <header className="fixed inset-x-3 top-3 z-50 md:inset-x-6">
-      <nav aria-label="Main" className="glass-navy mx-auto [--glass-tint:0.84] max-w-7xl rounded-2xl px-4 md:px-5">
-        <div className="flex h-16 items-center justify-between gap-4">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-white text-navy">
+      <nav aria-label="Main">
+        <div className="container-page flex h-18 items-center justify-between gap-6">
           <Logo />
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-7 lg:flex">
             {NAV.map(({ href, label }) => (
               <a
                 key={href}
                 href={href}
                 aria-current={active === href ? 'true' : undefined}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-white/85 transition-colors hover:text-white aria-current:bg-white/15 aria-current:text-white"
+                className="border-b-2 border-transparent py-2 text-[0.9375rem] font-medium transition-colors hover:border-current aria-current:border-teal"
               >
                 {label}
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-2">
-            <a
-              href="#quote"
-              className="hidden rounded-full bg-teal px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-navy transition-colors hover:bg-teal-light sm:block"
-            >
+          <a
+            href="#quote"
+            className="hidden min-h-11 items-center rounded-md bg-teal px-5 text-[0.9375rem] font-semibold whitespace-nowrap text-navy transition-colors hover:bg-teal-light lg:inline-flex"
+          >
+            Request a Quote
+          </a>
+          <button
+            type="button"
+            className="-mr-2.5 grid size-11 place-items-center lg:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        <div id="mobile-menu" hidden={!open} className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-rule bg-white lg:hidden">
+          <div className="container-page flex min-h-full flex-col justify-between gap-8 py-6">
+            <div>
+              {NAV.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className="block border-b border-rule py-4 font-heading text-2xl"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <a href="#quote" onClick={() => setOpen(false)} className="btn bg-teal text-navy">
               Request a Quote
             </a>
-            <button
-              type="button"
-              className="grid size-11 place-items-center rounded-full text-white lg:hidden"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <X /> : <Menu />}
-            </button>
           </div>
-        </div>
-        <div
-          id="mobile-menu"
-          hidden={!open}
-          className="max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-white/15 py-3 lg:hidden"
-        >
-          {[...NAV, { label: 'Request a Quote', href: '#quote' }].map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-2 py-3 font-medium text-white hover:bg-white/10"
-            >
-              {label}
-            </a>
-          ))}
         </div>
       </nav>
     </header>
